@@ -1,0 +1,36 @@
+{
+  "name": "binary-ico-favicon",
+  "version": "1.0.0",
+  "description": "Specification-compliant binary .ico container packer (ICONDIR + PNG blobs), parser, WCAG/ITU-R BT.709 dark/light mode icon visibility auditor, and W3C PWA manifest generator.",
+  "type": "module",
+  "main": "./src/index.ts",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "test": "node --test tests/**/*.test.mjs"
+  },
+  "keywords": [
+    "favicon",
+    "ico",
+    "icondir",
+    "pwa",
+    "webmanifest",
+    "maskable-icon",
+    "luminance",
+    "typescript"
+  ],
+  "author": "Sergiu Golub",
+  "license": "MIT",
+  "homepage": "https://www.toolsmetrics.com/favicon-generator",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/sergiuG19/binary-ico-favicon.git"
+  },
+  "optionalDependencies": {
+    "jszip": "^3.10.2"
+  },
+  "engines": {
+    "node": ">=22.0.0"
+  }
+}
