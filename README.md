@@ -1,8 +1,14 @@
 # binary-ico-favicon
 
-Specification-compliant TypeScript engine for packing multi-resolution PNG blobs into genuine Microsoft binary `.ico` containers (`ICONDIR` + `ICONDIRENTRY`), parsing `.ico` headers, auditing RGBA icon luminance for Dark/Light browser chrome visibility, and generating W3C `site.webmanifest` & Next.js App Router metadata snippets.
+Specification-compliant TypeScript/ESM library for packing multi-resolution PNG blobs into genuine Microsoft binary `.ico` containers (`ICONDIR` + `ICONDIRENTRY`), parsing `.ico` headers, auditing RGBA icon luminance for Dark/Light browser chrome visibility, and generating W3C `site.webmanifest` & Next.js App Router metadata snippets.
 
 **Live Interactive Web Tool:** [Favicon, App Icon & PWA Manifest Generator on ToolsMetrics](https://www.toolsmetrics.com/favicon-generator)
+
+## Installation
+
+```bash
+npm install binary-ico-favicon
+```
 
 ## Features
 
@@ -21,9 +27,8 @@ import {
   analyzePixelBufferLuminance,
   buildManifestJson,
   buildHtmlHeadSnippet,
-} from './src/index.ts';
+} from 'binary-ico-favicon';
 
-// Pack 16x16, 32x32, and 48x48 PNG Blobs into a single binary favicon.ico
 const icoBlob = await createBinaryIcoFile([
   { size: 16, blob: png16Blob },
   { size: 32, blob: png32Blob },
@@ -33,7 +38,6 @@ const icoBlob = await createBinaryIcoFile([
 const info = parseIcoBuffer(await icoBlob.arrayBuffer());
 console.log({ valid: info.isValidIco, includes48x48: info.includes48x48 });
 
-// Generate W3C site.webmanifest and HTML5 <head> tags
 const manifest = buildManifestJson({
   appName: 'My App',
   shortName: 'App',
@@ -50,12 +54,13 @@ const headTags = buildHtmlHeadSnippet({
 });
 ```
 
-*(Note: `generateCompleteIconBundle` uses browser Canvas APIs and `jszip`, which is listed under `optionalDependencies` so the core binary `.ico`, luminance, and manifest functions run with zero installed dependencies in Node.js 22+.)*
+*(Note: `generateCompleteIconBundle` uses browser Canvas APIs and `jszip`, listed under `optionalDependencies` so the core binary `.ico`, luminance, and manifest functions run with zero required runtime dependencies.)*
 
-## Running Tests
+## Development
 
 ```bash
-node --test tests/**/*.test.mjs
+npm run build
+npm test
 ```
 
 ## License

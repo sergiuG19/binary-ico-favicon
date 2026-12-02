@@ -13,7 +13,7 @@ import {
   buildManifestJson,
   buildHtmlHeadSnippet,
   buildNextJsMetadataSnippet,
-} from '../src/index.ts';
+} from '../dist/index.js';
 
 function createMockPngBlob(byteLength = 128) {
   const bytes = new Uint8Array(byteLength);
